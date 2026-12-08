@@ -101,29 +101,29 @@ Vercel / Netlify / Cloudflare Pages 均可直接导入本仓库：构建命令�
 
 ## 程序二进制（exe）托管
 
-下载按钮的地址集中在一个常量里，便于迁移：
+程序本体托管在本仓库的 **Releases**（`v2.0`），不提交进 git 历史：二进制体积大、每次发版都会变化，放进 Releases 才能保持仓库轻量，并获得带版本号的固定下载链接。
+
+- 当前发布：<https://github.com/tianhang0331-ops/qiangpiao-assistant-site/releases/tag/v2.0>
+
+| 项目 | 值 |
+| --- | --- |
+| 文件名 | `qiangpiao-assistant.exe` |
+| 大小 | 57,583,293 字节（约 57.5 MB） |
+| SHA-256 | `36575FFE0F54C0A79BAD2467230C952EC4FFECA32C1AD2D44220C14455EC8BB5` |
+
+下载按钮的地址集中在一个常量里：
 
 ```js
 // assets/js/app.js 末尾
-var DOWNLOAD_URL = "https://37o9s6bqkn7f136nxcl.traesite.cn/qiangpiao-assistant.exe";
+var DOWNLOAD_URL = "https://github.com/tianhang0331-ops/qiangpiao-assistant-site/releases/latest/download/qiangpiao-assistant.exe";
 document.querySelectorAll("[data-download]").forEach(function (a) {
   a.setAttribute("href", DOWNLOAD_URL);
 });
 ```
 
-默认指向官方站点，保证开箱可用。若要把下载也迁到 GitHub，推荐使用 **Releases**（不要直接提交进 git 历史）：
+`releases/latest/download/<文件名>` 是 GitHub 提供的固定入口，以后发布新版本无需改代码。
 
-1. 仓库页 **Releases → Draft a new release**，新建标签如 `v2.0`；
-2. 上传 `qiangpiao-assistant.exe`（约 57.5 MB，低于 GitHub 单文件 100 MB 上限，但会显著增大仓库体积，因此走 Releases 而非源码目录）；
-3. 把上面的常量改为 Release 资产固定地址：
-
-   ```text
-   https://github.com/tianhang0331-ops/qiangpiao-assistant-site/releases/latest/download/qiangpiao-assistant.exe
-   ```
-
-4. 提交并推送，Pages 自动更新。
-
-> `releases/latest/download/<文件名>` 是 GitHub 提供的固定下载入口，发新版本时无需再改代码。
+> 如果暂时不想用 Releases，也可以把常量改回官方站点地址：`https://37o9s6bqkn7f136nxcl.traesite.cn/qiangpiao-assistant.exe`。
 
 ## config.json 生成器
 

@@ -12,7 +12,7 @@
 | 构建步骤 | 无（仓库即产物） |
 | 托管方式 | GitHub Pages，`main` 分支 `/(root)` 目录 |
 | 访问地址 | `https://tianhang0331-ops.github.io/qiangpiao-assistant-site/` |
-| 程序二进制 | 不随仓库分发，默认引用官方站点；可迁移至 GitHub Releases |
+| 程序二进制 | 通过 GitHub Releases 分发（当前 `v2.0`），不提交进 git 历史 |
 | 外部依赖 | 无 CDN、无第三方统计、无外部字体 |
 
 > 关键点：仓库根目录直接就是网站根目录，因此 `index.html` 必须位于根目录，静态资源必须使用**相对路径**（`./assets/...`）引用，才能同时兼容 `https://<user>.github.io/<repo>/` 这种子路径访问。
@@ -113,6 +113,10 @@ exe 属于构建产物，且每次发版都会变化；提交进 git 会让克�
 
 ### 5.2 上传到 Releases
 
+> 当前仓库已完成本步骤：`v2.0` Release 已发布，资产 `qiangpiao-assistant.exe`（57,583,293 字节）已上传，摘要与源文件一致。
+
+复现步骤：
+
 1. 仓库页右侧 **Releases → Create a new release**；
 2. **Choose a tag** 输入 `v2.0`，选择 "Create new tag on publish"；
 3. Release title 填 `抢票助手 v2.0`；
@@ -125,15 +129,17 @@ exe 属于构建产物，且每次发版都会变化；提交进 git 会让克�
 https://github.com/tianhang0331-ops/qiangpiao-assistant-site/releases/latest/download/qiangpiao-assistant.exe
 ```
 
+> 浏览器拖拽上传即可；如果走自动化脚本，务必以二进制方式提交原始字节（`curl --data-binary`），不要用会把文件按文本重新编码的表单方式，否则资产大小与 SHA-256 会发生变化。
+
 ### 5.3 切换站点下载地址
 
-编辑 `assets/js/app.js` 末尾的常量：
+当前 `assets/js/app.js` 末尾的常量已指向 Releases：
 
 ```js
 var DOWNLOAD_URL = "https://github.com/tianhang0331-ops/qiangpiao-assistant-site/releases/latest/download/qiangpiao-assistant.exe";
 ```
 
-所有带 `data-download` 属性的链接会在页面加载时自动指向该地址；HTML 中的 `href` 仅作为 JavaScript 被禁用时的兜底。
+所有带 `data-download` 属性的链接会在页面加载时自动指向该地址；HTML 中的 `href` 仅作为 JavaScript 被禁用时的兜底。若要回退到官方站点，把常量替换为 `https://37o9s6bqkn7f136nxcl.traesite.cn/qiangpiao-assistant.exe` 即可。
 
 ### 5.4 校验发布文件
 

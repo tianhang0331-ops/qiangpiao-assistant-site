@@ -310,12 +310,11 @@
 })();
 
 /* ---------- 下载地址 ----------
- * 程序二进制不在本仓库中，默认指向官方站点。
- * 如需自托管：把 qiangpiao-assistant.exe 上传到 GitHub Releases，
- * 再把下面的地址改为：
- * https://github.com/tianhang0331-ops/qiangpiao-assistant-site/releases/latest/download/qiangpiao-assistant.exe
+ * 程序二进制托管在本仓库 Releases（v2.0），此处使用 GitHub 固定下载入口，
+ * 发布新版本无需改代码。如需改回官方站点，替换为：
+ * https://37o9s6bqkn7f136nxcl.traesite.cn/qiangpiao-assistant.exe
  */
-var DOWNLOAD_URL = "https://37o9s6bqkn7f136nxcl.traesite.cn/qiangpiao-assistant.exe";
+var DOWNLOAD_URL = "https://github.com/tianhang0331-ops/qiangpiao-assistant-site/releases/latest/download/qiangpiao-assistant.exe";
 document.querySelectorAll("[data-download]").forEach(function (a) {
   a.setAttribute("href", DOWNLOAD_URL);
 });
